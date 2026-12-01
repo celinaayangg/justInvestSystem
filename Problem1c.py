@@ -100,18 +100,18 @@ class User:
 BUSINESS_START = time(9,00)
 BUSINESS_END = time(17,00)
 
-RESTRICTED_ROLE = Role.TELLER
+RESTRICTED_ROLES = frozenset({Role.TELLER})
 
 class AccessControl:
 
-    def __init(self, business_start = BUSINESS_START, business_end = BUSINESS_END, restrictred_roles = RESTRICTED_ROLE):
+    def __init__(self, business_start = BUSINESS_START, business_end = BUSINESS_END, restricted_roles = RESTRICTED_ROLES):
         self._business_start = business_start
         self._business_end = business_end
-        self._restricted_roles = restrictred_roles
+        self._restricted_roles = restricted_roles
 
 
     ## set of operations the users roles permits (without time constraints)
-    def get_user_permissions(user):
+    def get_user_permissions(self, user):
         authorized_operations = set()
         for role in user.get_roles():
             for operation in role.get_authorized_operations():
@@ -126,16 +126,18 @@ class AccessControl:
 
 
     ## checking if the user has access during the current time
-    def check_business_hours_access(self, user, current_time):
+    def check_business_hours_access(self, user, current_time = None):
+        if current_time is None:
+            current_time = datetime.now().time()
 
-        check_restricted_roles = any(role in RESTRICTED_ROLE for role in user.get_roles())
+        check_restricted_roles = any(role in self._restricted_roles for role in user.get_roles())
 
         if check_restricted_roles:
             return self.within_business_hours(current_time)
         return True
 
     ## checkinf if the user can use the system
-    def has_system_access(self, user, current_time):
+    def has_system_access(self, user, current_time = None):
         if user is None:
             return False
 
@@ -143,7 +145,7 @@ class AccessControl:
 
 
     ## show operations
-    def get_accessible_operations(self, user, current_time):
+    def get_accessible_operations(self, user, current_time = None):
         if not self.has_system_access(user, current_time):
             return []
         return self.get_user_permissions(user)
