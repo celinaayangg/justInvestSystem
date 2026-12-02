@@ -22,7 +22,7 @@ def enrol_new_user(username: str, password: str, user_type: UserType, path: str 
 
 ## replacing the userType to make more presentable when displayed
 def user_type_string(user_type: UserType):
-    return user_type.get_name().replace("-", " ").title()
+    return user_type.get_name().replace("_", " ").title()
 
 
 ## choosing the type of user
