@@ -44,7 +44,12 @@ def signup_user(path: str = PASSWORD_FILE):
 
     username = input("Enter username: ").strip()
     user_type = choose_user_type()
-    password = input("Enter password: ").strip()
+    password = getpass.getpass("Enter password: ")
+    confirm_password = getpass.getpass("Re-enter password")
+
+    if password != confirm_password:
+        print("failed signup, passwords do not match")
+        return False
 
     errors = enrol_new_user(username, password, user_type, path)
 

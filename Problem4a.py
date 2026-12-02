@@ -1,3 +1,4 @@
+import getpass
 from datetime import datetime
 
 from Problem1c import User, AccessControl
@@ -28,37 +29,38 @@ def deny_access():
 
 
 
-def login(access_control: AccessControl, path: str = PASSWORD_FILE, clock = system_clock()):
-    username = input("Enter username: ").strip()
-    password = input("Enter password: ").strip()
+def login(access_control: AccessControl, path: str = PASSWORD_FILE, clock = system_clock):
 
-    user = authenticate(username, password, path)
-    if user is None:
-        deny_access()
-        return None
+    for attempt in range (1, MAX_ATTEMPTS + 1):
+        username = input("Enter username: ").strip()
+        password = getpass.getpass("Enter password: ")
+
+        user = authenticate(username, password, path)
+        if user is None:
+            deny_access()
+            return None
 
 
-    if not access_control.has_system_access(user, clock):
-        deny_access()
-        print("Business hours: 9:00 - 5:00")
-        return None
+        if not access_control.has_system_access(user, clock):
+            deny_access()
+            print("Business hours: 9:00 - 5:00")
+            return None
 
-    return user
+        return user
+
+    print ("too many failed attempts")
+    return None
 
 
 def main() -> None:
     access_control = AccessControl()
     print("justInvest System\n")
-    print("Operations\n"
-          "1."
-          "2."
-          "3."
-          "4."
-          "\n")
 
     user = login(access_control)
     if user is None:
         return
+
+    print("access successful")
 
 
 if __name__ == "__main__":
