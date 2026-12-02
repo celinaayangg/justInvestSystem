@@ -3,18 +3,29 @@ import getpass
 from Problem1c import UserType
 from Problem2c import add_record, PASSWORD_FILE
 
+from Problem3b import password_checker
 
+## enrolling a new user
 def enrol_new_user(username: str, password: str, user_type: UserType, path: str = PASSWORD_FILE):
+
+    # checking that the password is allowed
+    proactive_password_check = password_checker(username, password)
+
+    if proactive_password_check:
+        return proactive_password_check
+
+    # attempting to enrol user provided the username
     try:
         add_record(username, password, user_type, path)
     except ValueError:
         print(f"{username} invalid username or already exists")
 
+## replacing the userType to make more presentable when displayed
 def user_type_string(user_type: UserType):
     return user_type.get_name().replace("-", " ").title()
 
 
-
+## choosing the type of user
 def choose_user_type():
     options = {user.get_id(): user for user in UserType}
     print("Choose user type\n")
@@ -27,7 +38,7 @@ def choose_user_type():
             return options[int(choice)]
         print("invald choice. trry again")
 
-
+## signing up the new user
 def signup_user(path: str = PASSWORD_FILE):
     print("SystemSignup\n")
 
@@ -36,10 +47,11 @@ def signup_user(path: str = PASSWORD_FILE):
     password = input("Enter password: ").strip()
 
     errors = enrol_new_user(username, password, user_type, path)
+
+    # if signup fails due to error
     if errors:
         print("signup failed")
-        for error in errors:
-            print(f" - {error}")
+        print(f" - {errors}")
         return False
 
     print("successful enrollemtn")
