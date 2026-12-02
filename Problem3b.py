@@ -8,8 +8,8 @@ COMMON_PASSWORDS_FILE = "common_passwords.txt"
 
 def load_common_passwords_file(path: str):
     with open(path, "r", encoding="utf-8") as f:
-        entries = (line.strip() for line in f)
-        return {e.lower() for e in entries}
+        return {line.strip() for line in f if line.strip()}
+
 
 def check_common_password(password: str, path: str):
     return password in load_common_passwords_file(path)
@@ -45,7 +45,15 @@ def password_checker(username: str, password: str, common_passwords_file: str = 
     if not has_special_character:
         return "password needs a valid special character"
 
-    if check_common_password(password, common_passwords_file):
-        return "password is too weak / common"
+
+    try:
+        verify_common = check_common_password(password, common_passwords_file)
+
+    except OSError:
+        return "common passwords file cannot be read"
+
+
+    if verify_common:
+        return "password is too common / weak"
 
     return None
