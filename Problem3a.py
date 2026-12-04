@@ -17,8 +17,10 @@ def enrol_new_user(username: str, password: str, user_type: UserType, path: str 
     # attempting to enrol user provided the username
     try:
         add_record(username, password, user_type, path)
-    except ValueError:
-        print(f"{username} invalid username or already exists")
+    except ValueError as e:
+        return str(e)
+
+    return None
 
 ## replacing the userType to make more presentable when displayed
 def user_type_string(user_type: UserType):
@@ -36,7 +38,7 @@ def choose_user_type():
         choice = input("Enter choice of type of user: ").strip()
         if choice.isdigit() and int(choice) in options:
             return options[int(choice)]
-        print("invald choice. trry again")
+        print("invalid choice. try again")
 
 ## signing up the new user
 def signup_user(path: str = PASSWORD_FILE):
