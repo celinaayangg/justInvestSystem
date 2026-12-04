@@ -23,7 +23,7 @@ def password_checker(username: str, password: str, common_passwords_file: str = 
         return "password cannot be empty"
 
     if len(password) < MIN_LENGTH or len(password) > MAX_LENGTH:
-        return (f"password but be between {MIN_LENGTH} and {MAX_LENGTH}")
+        return (f"password must be between {MIN_LENGTH} and {MAX_LENGTH}")
 
     if password.lower() == u.lower():
         return "password must not be same as username"
