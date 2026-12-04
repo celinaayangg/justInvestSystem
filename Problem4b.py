@@ -19,8 +19,9 @@ def available_operations(user: User, access_control: AccessControl, clock = syst
 
     user_roles = ";".join(user_roles)
 
-    print(f"username: {user.get_username()}\nuser type: {user.get_user_type()}\n roles: {user_roles(user)}\n")
-
+    print(f"\nUsername: {user.get_username()}")
+    print(f"User type: {user.get_user_type().get_name().replace('_', ' ').title()}")
+    print("Roles: " + ", ".join(r.get_name().replace('_', ' ').title() for r in user.get_roles()))
     if not operations:
         print("no operations available")
         return operations
@@ -38,15 +39,17 @@ def session(user: User, access_control: AccessControl, clock = system_clock):
         if not operations:
             return
 
-        choice = input("\nwhich operation to perform: ").strip()
+        choice = input("\nWhich operation to perform (Enter to log out): ").strip()
         if not choice:
+            print("logged out")
             return
-        if not (choice.isdigit() and int(choice) in operations):
-            print("invalid")
-            return
-        operation = operations[int(choice)]
-        if not access_control.is_authorized(user, operation, clock):
-            print("un authorized")
-            return
+        menu = {op.get_id(): op for op in operations}
+        if not (choice.isdigit() and int(choice) in menu):
+            print("invalid choice")
+            continue
+        operation = menu[int(choice)]
+        if not access_control.is_authorized(user, operation, clock()):
+            print("unauthorized")
+            continue
 
-        print(f"operation {operation.get_id()} ({operation.get_name()} selected")
+        print(f"operation {operation.get_id()} ({operation.get_name()}) selected")

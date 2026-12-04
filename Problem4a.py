@@ -25,7 +25,7 @@ def authenticate(username: str, password: str, path: str = PASSWORD_FILE):
     return User(record.username, record.user_type)
 
 def deny_access():
-    print("access deined")
+    print("access denied")
 
 
 
@@ -38,12 +38,12 @@ def login(access_control: AccessControl, path: str = PASSWORD_FILE, clock = syst
         user = authenticate(username, password, path)
         if user is None:
             deny_access()
-            return None
+            continue
 
 
-        if not access_control.has_system_access(user, clock):
+        if not access_control.has_system_access(user, clock()):
             deny_access()
-            print("Business hours: 9:00 - 5:00")
+            print("Business hours: 9:00 - 17:00")
             return None
 
         return user
