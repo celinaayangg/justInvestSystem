@@ -5,10 +5,10 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
-from Problem1c import UserType
-from Problem2c import retrieve_record
-from Problem3a import enrol_new_user, signup_user, choose_user_type
-from Problem3b import load_common_passwords_file, COMMON_PASSWORDS_FILE
+from src.Problem1c import UserType
+from src.Problem2c import retrieve_record
+from src.Problem3a import enrol_new_user, signup_user, choose_user_type
+from src.Problem3b import load_common_passwords_file, COMMON_PASSWORDS_FILE
 
 USERNAME = "CelinaYang"
 PASSWORD = "F5&e8d2R!"

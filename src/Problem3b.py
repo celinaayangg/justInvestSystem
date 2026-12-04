@@ -3,7 +3,7 @@ import string
 MIN_LENGTH = 8
 MAX_LENGTH = 12
 ALLOWED_SPECIAL_CHARACTERS = "!@#$%*&"
-COMMON_PASSWORDS_FILE = "common_passwords.txt"
+COMMON_PASSWORDS_FILE = "../common_passwords.txt"
 
 
 def load_common_passwords_file(path: str):

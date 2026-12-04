@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from Problem1c import UserType
 
-PASSWORD_FILE = "passwd.txt"
+PASSWORD_FILE = "../passwd.txt"
 SALT = 16
 HASH = 32
 NUM_FIELDS = 3
