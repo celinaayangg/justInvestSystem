@@ -9,12 +9,10 @@ from Problem1c import UserType
 """
 Celina Yang - 101299938
 
-Problem 1c
+Problem 2c
 
-Implement RBAC model for the system.
-
-Users have a UserType and each UserType consists of one or more Roles and and Roles provide permitted operations.
-Users with the Teller role have restricted system access based on business hours.
+Stores records of users in password file. Passwords are hashed using PBKDF2-HMAC-SHA256 with a salt and are never stored
+in plaintext. 
 """
 
 PASSWORD_FILE = "../passwd.txt"
