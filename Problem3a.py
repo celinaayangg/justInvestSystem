@@ -9,10 +9,10 @@ The password is checked by the proactive password checker before signup is succe
 
 import getpass
 
-from src.Problem1c import UserType
-from src.Problem2c import add_record, PASSWORD_FILE
+from Problem1c import UserType
+from Problem2c import add_record, PASSWORD_FILE
 
-from src.Problem3b import password_checker
+from Problem3b import password_checker
 
 # enrol a new user
 def enrol_new_user(username: str, password: str, user_type: UserType, path: str = PASSWORD_FILE):

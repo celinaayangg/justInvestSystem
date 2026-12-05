@@ -7,8 +7,8 @@ Enrol the sample of justInvest users into the password file.
 """
 
 
-from src.Problem1c import UserType
-from src.Problem2c import add_record
+from Problem1c import UserType
+from Problem2c import add_record
 
 # the provided sample users
 SAMPLE_USERS = [
@@ -30,9 +30,12 @@ def main():
         try:
             add_record(username, password, user_type)
             print(f"enrolled {username} ({user_type.get_name()})")
-        except ValueError:
-            print(f"{username} has error")
-    print("done adding records to password file")
+        except ValueError as e:
+            if str(e) == "username already exists":
+                print(f"{username} is already enrolled")
+            else:
+                print("error enrolling user")
+    print("done")
 
 if __name__ == "__main__":
     main()

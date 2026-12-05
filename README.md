@@ -21,12 +21,6 @@ December 8, 2026
 git clone https://github.com/celinaayangg/SYSC4810_Assignment.git
 ```
 
-2. Navigate to the `src` directory:
-
-```bash
-cd SYSC4810_Assignment/src
-```
-Note: All commands below are run from the src directory
 ### Enrol the sample users 
 
 ```bash
@@ -73,7 +67,7 @@ Replace `test_of_choice` with selected test file of choice
 
 ## Project Structure
 
-### Source Code (`src/`)
+### Main Folder 
 * `Problem1c.py`: The access control including operations, roles, user types, and business hours)
 * `Problem2c.py`: Handles the passwords including hashing with PBKDF2-HMAC-SHA256
   * `Problem2cEnrolUsers.py`: Enrols the provided sample users into the `passwd.txt` file

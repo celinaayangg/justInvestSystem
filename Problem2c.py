@@ -13,7 +13,7 @@ import os
 import secrets
 
 from dataclasses import dataclass
-from src.Problem1c import UserType
+from Problem1c import UserType
 
 PASSWORD_FILE = "../passwd.txt"
 SALT = 16 # salt length

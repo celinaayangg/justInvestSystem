@@ -3,8 +3,8 @@ import stat
 import unittest
 import tempfile
 
-from src.Problem1c import UserType
-from src.Problem2c import (retrieve_record, add_record, verify_password, FIELD_SEPARATOR, read_hash, FILE_MODE,
+from Problem1c import UserType
+from Problem2c import (retrieve_record, add_record, verify_password, FIELD_SEPARATOR, read_hash, FILE_MODE,
                            HASH_SEPARATOR, ITERATIONS, SALT, HASH)
 
 USERNAME = "CelinaYang"

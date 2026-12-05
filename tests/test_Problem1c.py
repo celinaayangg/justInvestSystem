@@ -1,7 +1,7 @@
 import unittest
 from datetime import time
 
-from src.Problem1c import AccessControl, Operation, Role, User, UserType
+from Problem1c import AccessControl, Operation, Role, User, UserType
 
 CLIENT = User("SashaKim", UserType.CLIENT)
 PREMIUM_CLIENT = User("NoorAbbasi", UserType.PREMIUM_CLIENT)

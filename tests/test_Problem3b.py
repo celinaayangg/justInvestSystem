@@ -2,7 +2,7 @@ import os
 import tempfile
 import unittest
 
-from src.Problem3b import (password_checker, load_common_passwords_file, COMMON_PASSWORDS_FILE, MIN_LENGTH, MAX_LENGTH,
+from Problem3b import (password_checker, load_common_passwords_file, COMMON_PASSWORDS_FILE, MIN_LENGTH, MAX_LENGTH,
                            ALLOWED_SPECIAL_CHARACTERS)
 
 USERNAME = "CelinaYang"

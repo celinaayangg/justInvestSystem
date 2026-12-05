@@ -6,10 +6,10 @@ from contextlib import redirect_stdout
 from datetime import time
 from unittest.mock import patch
 
-from src.Problem1c import AccessControl, Operation, UserType
-from src.Problem2c import add_record
-from src.Problem4a import login, MAX_ATTEMPTS
-from src.Problem4b import available_operations, session
+from Problem1c import AccessControl, Operation, UserType
+from Problem2c import add_record
+from Problem4a import login, MAX_ATTEMPTS
+from Problem4b import available_operations, session
 
 USERNAME = "CelinaYang"
 PASSWORD = "F5&e8d2R!"
