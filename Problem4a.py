@@ -12,6 +12,7 @@ import getpass
 from datetime import datetime
 from Problem1c import User, AccessControl
 from Problem2c import PASSWORD_FILE, retrieve_record, verify_password
+from Problem4b import session
 
 MAX_ATTEMPTS = 3
 
@@ -73,6 +74,7 @@ def main() -> None:
         return
 
     print("access successful")
+    session(user,access_control)
 
 if __name__ == "__main__":
     main()
