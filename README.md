@@ -13,22 +13,63 @@ December 8, 2026
 
 ## Prerequisites
 * Python 3.12
+* Only Python standard library used 
 ## Setup & Installation
-* Open terminal in project folder
+1. Git clone the project 
 
+```bash
+git clone https://github.com/celinaayangg/SYSC4810_Assignment.git
+```
+
+2. Navigate to the `src` directory:
+
+```bash
+cd SYSC4810_Assignment/src
+```
+Note: All commands below are run from the src directory
 ### Enrol the sample users 
 
-
+```bash
+python3 Problem2cEnrolUsers.py
+```
 
 ### Sign up a new user
-
+```bash
+Problem3a.py
+```
+Enter a username of choice, choose a user type from menu, and enter and confirm password.
+The password must:
+* be 8 to 12 characters long
+* contain at least one lowercase
+* contain at least one uppercase
+* contain at least one digit
+* contain at least one special character from: `! @ # $ % * &`
+* not match the username
+* not be a common / weak password from file `common_passwords.txt`
 
 ### Login 
 
+```bash
+python3 Problem4a.py
+```
+Enter username and password. After login, username, user type, and permitted operations are displayed.
+User can select an operation or logout.
+* User gets maximum of 3 login attempts before exiting login session
+* Tellers can only login during business hours
 
 ### Running tests
 
+Running all tests
+```bash
+python3 -m unittest discover tests -v
+```
 
+Running a single test file
+```bash
+python3 -m unittest tests/test_of_choice -v
+```
+Replace `test_of_choice` with selected test file of choice
+(ie. `test_Problem3a.py` → `python3 -m unittest tests/test_Problem3a.py -v`).
 
 ## Project Structure
 
@@ -49,20 +90,51 @@ December 8, 2026
 * `test_Problem4ab.py`
 
 ### Data Files
-* `common_paswords.txt`: The list of common / weak passwords
-* `passwd.txt`: The password file in the format of username:use_type:password_hash
+* `common_weak_passwords.txt`: The list of common / weak passwords
+* `passwd.txt`: The password file in the format of → username:use_type:password_hash
 
 ## Testing Coverage
 
 ### `test_Problem1c.py`
+* Premium client inherits client operations 
+* Financial advisor, financial planner, teller inherits employee operations 
+* Teller time restriction of 9 - 5 
+* Roles that can view account balance, view investment portfolio, modify investment portfolio, view advisor contact details, view planner contact details, view money market instruments, view private consumer instruments 
+* Roles without time restrictions can use outside of 9 - 5
 
 ### `test_Problem2c.py`
-
+* Check record has been added 
+* Correct password verifies 
+* Word password fails → different case, space, empty 
+* Duplicate usernames fails 
+* Invalid usernames → empty, " "
+* Invalid user type fails 
+* Same password gives different salt and hash 
+* Password hash has right format 
+* Unknown user returns None → different case (username is case sensitive)
+* File created in 0600 mode
 
 ### `test_Problem3a.py`
-
+* Verify enrollment adds the record
+* A weak / common password is rejected (even if it fits password criteria)
+* Duplicate username is rejected
+* Invalid usernames are rejected
+* Verify that mismatch password is rejected
+* Invalid menu choices are rejected and asks users to select again
 
 ### `test_Problem3b.py`
-
+* Valid password passes based on password criteria
+* Reject out of bound length
+* Reject failing criteria password
+* Reject special character that is not allowed
+* Reject password equal to username or common list
 
 ### `test_Problem4ab.py`
+* Verify username and password login
+* Reject wrong password
+* Reject unknown / wrong username
+* 3 login fails limit 
+* Teller limits (inside and outside business hours
+* Non teller user type can login outside business hours
+* User type only sees permitted operations 
+* Reject invalid choices and ask again
