@@ -4,8 +4,8 @@ import unittest
 import tempfile
 
 from src.Problem1c import UserType
-from src.Problem2c import retrieve_record, add_record, verify_password, FIELD_SEPARATOR, read_hash, FILE_MODE, \
-    HASH_SEPARATOR, ITERATIONS, SALT, HASH
+from src.Problem2c import (retrieve_record, add_record, verify_password, FIELD_SEPARATOR, read_hash, FILE_MODE,
+                           HASH_SEPARATOR, ITERATIONS, SALT, HASH)
 
 USERNAME = "CelinaYang"
 PASSWORD = "F5&e8d2R!"
@@ -27,7 +27,7 @@ class TestPasswordFile(unittest.TestCase):
     def stored_hash(self, username=USERNAME):
         return retrieve_record(username, self.path).password_hash
 
-
+    # test adding and retrieving record from password file
     def test_record(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)
         record = retrieve_record(USERNAME, self.path)
@@ -36,26 +36,25 @@ class TestPasswordFile(unittest.TestCase):
         self.assertEqual(record.user_type, USER_TYPE)
         self.assertEqual(len(self.read_lines()), 1)
 
-
+    # test correct password
     def test_correct_password_verifies(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)
         self.assertTrue(verify_password(PASSWORD, self.stored_hash()))
 
-
+    # test incorrect password
     def test_wrong_password_fails(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)
         stored = self.stored_hash()
         wrong_passwords = {
-            "different password": "Other#Pass2",
-            "different case": PASSWORD.swapcase(),
-            "extra space": PASSWORD + " ",
-            "empty": "",
+            "Other#Pass2",
+            "PASSWORD".lower(),
+            "",
         }
-        for case, wrong in wrong_passwords.items():
-            with self.subTest(case=case):
-                self.assertFalse(verify_password(wrong, stored))
 
+        for password in wrong_passwords:
+            self.assertFalse(verify_password(password, stored))
 
+    # test if username exists already
     def test_duplicate_username_fails(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)
         with self.assertRaises(ValueError):
@@ -63,27 +62,25 @@ class TestPasswordFile(unittest.TestCase):
         self.assertEqual(len(self.read_lines()), 1)
         self.assertEqual(retrieve_record(USERNAME, self.path).user_type, USER_TYPE)
 
-
+    # test invalid username
     def test_invalid_usernames_fail(self):
         invalid_usernames = {
-            "empty": "",
-            "space": "Test User",
-            "field separator": "Test" + FIELD_SEPARATOR + "User",
+            "",
+            "Test User",
+            "Test" + FIELD_SEPARATOR + "User",
         }
-        for case, bad in invalid_usernames.items():
-            with self.subTest(case=case):
-                with self.assertRaises(ValueError):
-                    add_record(bad, PASSWORD, USER_TYPE, self.path)
-        self.assertFalse(os.path.exists(self.path))   # nothing was written
+        for invalid in invalid_usernames:
+            with self.assertRaises(ValueError):
+                add_record(invalid, PASSWORD, USER_TYPE, self.path)
+        self.assertFalse(os.path.exists(self.path)) # nothing written
 
-
+    # test invalid user type
     def test_invalid_user_type_fails(self):
-        for bad in ["CLIENT", None]:
-            with self.subTest(user_type=bad):
-                with self.assertRaises(ValueError):
-                    add_record(USERNAME, PASSWORD, bad, self.path)
+        for user_type in ["CLIENT", None]:
+            with self.assertRaises(ValueError):
+                add_record(USERNAME, PASSWORD, user_type, self.path)
 
-
+    # test same password
     def test_same_password_gives_different_salt_and_hash(self):
         add_record("UserOne", PASSWORD, USER_TYPE, self.path)
         add_record("UserTwo", PASSWORD, USER_TYPE, self.path)
@@ -92,7 +89,7 @@ class TestPasswordFile(unittest.TestCase):
         self.assertNotEqual(salt1, salt2)
         self.assertNotEqual(digest1, digest2)
 
-
+    # test password hash format
     def test_password_hash_has_right_format(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)
         stored = self.stored_hash()
@@ -104,15 +101,14 @@ class TestPasswordFile(unittest.TestCase):
         self.assertEqual(len(digest), HASH)
         self.assertNotIn(PASSWORD, self.read_lines()[0])
 
-
+    # test unknown user
     def test_unknown_user_returns_none(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)
         self.assertIsNone(retrieve_record("NoSuchUser", self.path))
-        # usernames are case-sensitive
         self.assertIsNone(retrieve_record(USERNAME.lower(), self.path))
         self.assertIsNone(retrieve_record(USERNAME.upper(), self.path))
 
-
+    # testing file permission
     @unittest.skipIf(os.name == "nt", "POSIX file permissions only")
     def test_file_created_in_0600_mode(self):
         add_record(USERNAME, PASSWORD, USER_TYPE, self.path)

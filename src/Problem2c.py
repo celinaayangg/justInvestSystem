@@ -1,19 +1,19 @@
-import hashlib
-import hmac
-import os
-import secrets
-
-from dataclasses import dataclass
-from Problem1c import UserType
-
 """
 Celina Yang - 101299938
 
 Problem 2c
 
 Stores records of users in password file. Passwords are hashed using PBKDF2-HMAC-SHA256 with a salt and are never stored
-in plaintext. 
+in plaintext.
 """
+
+import hashlib
+import hmac
+import os
+import secrets
+
+from dataclasses import dataclass
+from src.Problem1c import UserType
 
 PASSWORD_FILE = "../passwd.txt"
 SALT = 16 # salt length

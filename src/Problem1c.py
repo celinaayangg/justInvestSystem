@@ -1,6 +1,3 @@
-from enum import Enum
-from datetime import datetime, time
-
 """
 Celina Yang - 101299938
 
@@ -8,9 +5,12 @@ Problem 1c
 
 Implement RBAC model for the system.
 
-Users have a UserType and each UserType consists of one or more Roles and and Roles provide permitted operations.
+Users have a UserType and each UserType consists of one or more Roles and Roles provide permitted operations.
 Users with the Teller role have restricted system access based on business hours.
 """
+
+from enum import Enum
+from datetime import datetime, time
 
 class Operation(Enum):
     """

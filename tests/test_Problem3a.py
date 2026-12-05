@@ -24,7 +24,6 @@ class TestEnrollment(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.path = os.path.join(self.tmp.name,"passwd.txt")
 
-
     def tearDown(self):
         self.tmp.cleanup()
 
@@ -35,7 +34,7 @@ class TestEnrollment(unittest.TestCase):
         with open(self.path, encoding="utf-8") as f:
             return len(f.read().splitlines())
 
-
+    # simulate signup to test certain aspects / components
     def simulate_signup(self, input, password):
         out = io.StringIO()
         with patch("builtins.input", side_effect=input), \
@@ -44,8 +43,7 @@ class TestEnrollment(unittest.TestCase):
             result = signup_user(self.path)
         return result, out.getvalue()
 
-
-
+    # test enrollment adding new record
     def test_enrollment_adds_record(self):
         self.assertEqual(self.count_lines(), 0)
 
@@ -58,6 +56,7 @@ class TestEnrollment(unittest.TestCase):
         self.assertEqual(record.user_type, USER_TYPE)
         self.assertNotIn(PASSWORD, record.password_hash)
 
+    # test if password is common and or weak
     def test_weak_common_password(self):
         passwords_file = load_common_passwords_file(COMMON_PASSWORDS_FILE)
         not_allowed_passwords = [
@@ -80,8 +79,7 @@ class TestEnrollment(unittest.TestCase):
 
             self.assertEqual(self.count_lines(),0)
 
-
-
+    # test if username already exists
     def test_duplicate_username(self):
         self.assertIsNone(enrol_new_user(USERNAME, PASSWORD, USER_TYPE, self.path))
 
@@ -91,7 +89,7 @@ class TestEnrollment(unittest.TestCase):
 
         self.assertEqual(retrieve_record(USERNAME, self.path).user_type, USER_TYPE)
 
-
+    # test if username is invalid
     def test_invalid_username(self):
         invalid_usernames = [
             "",
@@ -107,7 +105,7 @@ class TestEnrollment(unittest.TestCase):
 
         self.assertEqual(self.count_lines(), 0)
 
-
+    # test if reentered password does not match
     def test_mismatch_password(self):
         result, output = self.simulate_signup([USERNAME, USER_TYPE_CHOICE], [PASSWORD, OTHER_PASSWORD])
 
@@ -116,7 +114,7 @@ class TestEnrollment(unittest.TestCase):
         self.assertIsNone(retrieve_record(USERNAME, self.path))
         self.assertEqual(self.count_lines(), 0)
 
-
+    # test menu choices
     def test_menu_choice(self):
         invalid_choices = ["0", "99", "-1", "a", "cat", ""]
         out = io.StringIO()
@@ -124,13 +122,11 @@ class TestEnrollment(unittest.TestCase):
         with patch("builtins.input", side_effect=invalid_choices + [USER_TYPE_CHOICE]) as fake_input, \
                 redirect_stdout(out):
             self.assertEqual(choose_user_type(), USER_TYPE)
-        # asked once per invalid choice, then once more for the valid one
+
         self.assertEqual(fake_input.call_count, len(invalid_choices) + 1)
         self.assertEqual(out.getvalue().count("invalid choice"), len(invalid_choices))
 
-        # through the full signup screen, the user still enrols after an invalid choice
         result, output = self.simulate_signup([USERNAME, "99", USER_TYPE_CHOICE], [PASSWORD, PASSWORD])
         self.assertTrue(result)
         self.assertIn("invalid choice", output)
         self.assertEqual(retrieve_record(USERNAME, self.path).user_type, USER_TYPE)
-

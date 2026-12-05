@@ -1,5 +1,3 @@
-import string
-
 """
 Celina Yang - 101299938
 
@@ -8,10 +6,12 @@ Problem 3b
 Proactive password checker. Checks user password against the password policy and common and weak passwords file.
 """
 
+import string
+
 MIN_LENGTH = 8
 MAX_LENGTH = 12
 ALLOWED_SPECIAL_CHARACTERS = "!@#$%*&"
-COMMON_PASSWORDS_FILE = "../common_weak_passwords.txt"
+COMMON_PASSWORDS_FILE = "common_weak_passwords.txt"
 
 # loading the list of common and weak passwords
 def load_common_passwords_file(path: str):

@@ -1,17 +1,17 @@
-import getpass
-
 """
 Celina Yang - 101299938
 
 Problem 4a
 
-User login that checks the inputted username and password with the password file (passwd.txt) then 
-considers the access control policies. User has maximum login attempts of 3. 
+User login that checks the inputted username and password with the password file (passwd.txt) then
+considers the access control policies. User has maximum login attempts of 3.
 """
 
+import getpass
+
 from datetime import datetime
-from Problem1c import User, AccessControl
-from Problem2c import PASSWORD_FILE, retrieve_record, verify_password
+from src.Problem1c import User, AccessControl
+from src.Problem2c import PASSWORD_FILE, retrieve_record, verify_password
 
 MAX_ATTEMPTS = 3
 

@@ -1,5 +1,3 @@
-import getpass
-
 """
 Celina Yang - 101299938
 
@@ -9,10 +7,12 @@ Enrollment for users where there is a command line interface that asks the user 
 The password is checked by the proactive password checker before signup is successful and the user is added on file.
 """
 
-from Problem1c import UserType
-from Problem2c import add_record, PASSWORD_FILE
+import getpass
 
-from Problem3b import password_checker
+from src.Problem1c import UserType
+from src.Problem2c import add_record, PASSWORD_FILE
+
+from src.Problem3b import password_checker
 
 # enrol a new user
 def enrol_new_user(username: str, password: str, user_type: UserType, path: str = PASSWORD_FILE):

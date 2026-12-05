@@ -8,7 +8,7 @@ User can select an operation or click enter to logout.
 """
 
 from datetime import datetime
-from Problem1c import AccessControl, User
+from src.Problem1c import AccessControl, User
 
 # current local time
 def system_clock():

@@ -1,6 +1,16 @@
-from Problem1c import UserType
-from Problem2c import add_record, PASSWORD_FILE
+"""
+Celina Yang - 101299938
 
+Problem 2c
+
+Enrol the sample of justInvest users into the password file.
+"""
+
+
+from src.Problem1c import UserType
+from src.Problem2c import add_record
+
+# the provided sample users
 SAMPLE_USERS = [
     ("SashaKim", "tOQ!G1772i", UserType.CLIENT),
     ("EmeryBlake", "91L@b%R73", UserType.CLIENT),
@@ -14,6 +24,7 @@ SAMPLE_USERS = [
     ("AdairPatel", "40!TP@uar6", UserType.TELLER)
 ]
 
+# add each sample user to the password file
 def main():
     for username, password, user_type in SAMPLE_USERS:
         try:
@@ -22,7 +33,6 @@ def main():
         except ValueError:
             print(f"{username} has error")
     print("done adding records to password file")
-
 
 if __name__ == "__main__":
     main()
