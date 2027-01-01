@@ -1,15 +1,8 @@
 # justInvest
-Celina Yang - 101299938
+Celina Yang
 
 ## Project Overview
-SYSC4810A
-Introduction to Network and Software Security
-
-Assignment - justInvest 
-
-Prof. Hala Assal
-
-December 8, 2026
+justInvest System
 
 ## Prerequisites
 * Python 3.12
